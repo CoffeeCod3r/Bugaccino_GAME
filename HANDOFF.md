@@ -1,14 +1,14 @@
 # Handoff
 
-## Stan: 0.1.7
+## Stan: 0.1.8
 
-Kroki 1.1–1.4, 1.6 i 1.7 gotowe (1.7 sprawdzony w emulacji, nie na prawdziwym telefonie), a z kroku 1.5 grafika kubka i efekty. Runda ma wygraną, przegraną, ekran końca i rekord. Bugi, ziarna i commity to nadal kwadraty.
+Cały etap 1 gotowy (krok 1.7 sprawdzony w emulacji, nie na prawdziwym telefonie). Runda ma wygraną, przegraną, ekran końca i rekord. Grafiki buga (`art-src/bug`) i efektów (`art-src/fx`: ziarno, commit) narysował Claude, nie są z PixelLab.
 
 **Do uzupełnienia:** link buycoffee.to i kod GoatCounter w `src/data/links.js`. Dopóki pola są puste, ikonka kawy i statystyki są wyłączone.
 
 ## Następny krok
 
-Dokończyć krok 1.5 z `PROMPTY_CLAUDE_CODE.md` (grafiki bugów i efektów, gdy będą gotowe). Przed publikacją sprawdzić grę na prawdziwym telefonie, także w przeglądarce TikToka: płynność, dźwięk, notch.
+Etap 3 z `PROMPTY_CLAUDE_CODE.md`: publikacja i zbieranie pomysłów widzów. Przed pokazaniem gry sprawdzić grę na prawdziwym telefonie, także w przeglądarce TikToka: płynność, dźwięk, notch.
 
 ## Warto wiedzieć
 
@@ -22,8 +22,8 @@ Dokończyć krok 1.5 z `PROMPTY_CLAUDE_CODE.md` (grafiki bugów i efektów, gdy 
 - Nowy bug to wpis w `src/data/enemies.js`. Nowe zachowanie to funkcja w `src/entities/behaviors.js`.
 - Nowe ulepszenie to wpis w `src/data/upgrades.js` i jego działanie w `src/entities/Player.js`, liczone z poziomu w `player.upgrades[id]`. Poziom Latte to aktualna liczba warstw tarczy, więc spada po trafieniu.
 - `stopGame(ekran)` w `GameScene` zatrzymuje grę i pokazuje ekran, `resumeGame()` ją wznawia.
-- Nowa postać z PixelLab: wrzuć pliki do `art-src/<nazwa>/` (spritesheet PNG z JSON o tej samej nazwie albo pojedyncze klatki `<nazwa>_<animacja>_<kierunek>_<nr>.png`), uruchom `npm run atlas`, wczytaj atlas w `PreloadScene` i wywołaj `createAnimations('<nazwa>')`. Po podmianie oryginałów usuń `sorted/`, bo skrypt go nie nadpisuje.
-- Podgląd wszystkich animacji kubka: `npm run dev` i adres z `?anims` na końcu. W wersji produkcyjnej go nie ma.
+- Nowa postać z PixelLab: wrzuć pliki do `art-src/<nazwa>/` (spritesheet PNG z JSON o tej samej nazwie albo pojedyncze klatki `<nazwa>_<animacja>_<kierunek>_<nr>.png`), uruchom `npm run atlas -- <nazwa>`. Atlasy bugów wczytują się same z pola `sprite` w `src/data/enemies.js`. Bug potrzebuje `walk` w 4 kierunkach i `death` w `south`. Po podmianie oryginałów usuń `sorted/`, bo skrypt go nie nadpisuje.
+- Podgląd animacji: `npm run dev` i adres z `?anims` (kubek) lub `?anims=bug` (bug) na końcu. W wersji produkcyjnej go nie ma.
 - Tempo i pętle animacji są w `src/data/animations.js`.
 - Trafienie kubka liczy się w promieniu 12 px (`playerHitRadius`), czyli mniej więcej tyle, ile widać postaci w klatce 40x40.
 - Bugi, ziarna i commity są w pulach (`this.enemies`, `this.bullets`, `this.commits` w `GameScene`): nie usuwaj ich przez `destroy()`, tylko wyłączaj, i pomijaj nieaktywne (`active`).

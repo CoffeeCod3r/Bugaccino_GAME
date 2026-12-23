@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.8 (2026-12-24)
+
+- Grafiki zamiast kwadratów: biedronka-bug z animacją chodu i śmierci, ziarno kawy i commit.
+- Bug patrzy w stronę, w którą idzie, a trafiony miga na biało.
+
 ## 0.1.7 (2026-12-24)
 
 - Poprawka: przy długim nicku autora karty ulepszeń nie wychodzą już poza ekran na małych telefonach w poziomie.

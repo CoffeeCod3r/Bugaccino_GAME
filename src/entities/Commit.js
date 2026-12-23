@@ -2,9 +2,9 @@ import Phaser from 'phaser';
 import { balance } from '../data/balance.js';
 
 // Commit (XP) z puli, zostaje po bugu. Zielony jak na wykresie aktywności GitHuba.
-export class Commit extends Phaser.GameObjects.Rectangle {
+export class Commit extends Phaser.GameObjects.Image {
   constructor(scene) {
-    super(scene, 0, 0, 10, 10, 0x6abe30);
+    super(scene, 0, 0, 'fx', 'fx_commit_0');
   }
 
   drop(x, y) {

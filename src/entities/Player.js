@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { balance } from '../data/balance.js';
 import { upgrades } from '../data/upgrades.js';
+import { facingFrom } from './facing.js';
 
 const FLASH_TIME = 100;
 
@@ -113,10 +114,4 @@ export class Player extends Phaser.GameObjects.Sprite {
     const layers = this.upgrades.latte;
     this.shield.setVisible(layers > 0).setStrokeStyle(layers * 2, 0xffffff);
   }
-}
-
-// Kierunek z dominującej osi ruchu.
-function facingFrom({ x, y }) {
-  if (Math.abs(x) >= Math.abs(y)) return x > 0 ? 'east' : 'west';
-  return y > 0 ? 'south' : 'north';
 }

@@ -40,4 +40,5 @@ export const balance = {
   spawnRampTime: 300,
   enemyHpEvery: 150, // co tyle sekund nowe bugi mają o 1 punkt życia więcej
   maxEnemies: 200,
+  maxEnemyDeaths: 30, // animacje śmierci naraz
 };

@@ -6,6 +6,7 @@ import { upgrades } from '../data/upgrades.js';
 import { Bullet } from '../entities/Bullet.js';
 import { Commit } from '../entities/Commit.js';
 import { Enemy, ENEMY_COLOR } from '../entities/Enemy.js';
+import { EnemyDeath } from '../entities/EnemyDeath.js';
 import { Player } from '../entities/Player.js';
 import { Joystick } from '../ui/Joystick.js';
 import { fillEndScreen } from '../ui/endScreen.js';
@@ -36,6 +37,7 @@ export class GameScene extends Phaser.Scene {
 
     // Pule: obiekty są używane ponownie zamiast tworzenia nowych, żeby telefon nie zwalniał.
     this.enemies = this.add.group({ classType: Enemy, maxSize: balance.maxEnemies });
+    this.enemyDeaths = this.add.group({ classType: EnemyDeath, maxSize: balance.maxEnemyDeaths });
     this.bullets = this.add.group({ classType: Bullet, maxSize: balance.maxBullets });
     this.commits = this.add.group({ classType: Commit, maxSize: balance.maxCommits });
     this.sparks = this.createSparks();
@@ -246,6 +248,7 @@ export class GameScene extends Phaser.Scene {
         playSound('hit');
         if (!enemy.active) {
           this.kills += 1;
+          this.enemyDeaths.get()?.show(enemy);
           this.sparks.explode(8, enemy.x, enemy.y);
           this.dropCommit(enemy.x, enemy.y);
         }
@@ -331,6 +334,7 @@ export class GameScene extends Phaser.Scene {
   loseGame() {
     this.isOver = true;
     playSound('lose');
+    for (const enemy of this.enemies.getChildren()) enemy.anims.pause();
     this.player.die(() => this.time.delayedCall(400, () => this.showEnd(false)));
   }
 

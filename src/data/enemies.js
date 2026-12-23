@@ -1,5 +1,5 @@
 // Bugi. behavior to nazwa funkcji z src/entities/behaviors.js,
-// sprite to nazwa grafiki (null = kwadrat), author to nick widza (null = bug startowy).
+// sprite to nazwa atlasu z public/assets, size to średnica trafienia w pikselach świata, author to nick widza (null = bug startowy).
 export const enemies = [
   {
     id: 'bug',
@@ -8,7 +8,7 @@ export const enemies = [
     hp: 2,
     size: 24,
     behavior: 'chase',
-    sprite: null,
+    sprite: 'bug',
     author: null,
   },
 ];

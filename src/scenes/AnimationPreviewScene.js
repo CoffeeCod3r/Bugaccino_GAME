@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { ANIMATIONS, DIRECTIONS } from '../data/animations.js';
 
-// Tryb deweloperski (?anims): wszystkie animacje kubka naraz.
+// Tryb deweloperski: wszystkie animacje postaci naraz. ?anims pokazuje kubek, ?anims=bug buga.
 // Animacje jednorazowe (hit, death) powtarzają się tu po krótkiej przerwie.
 export class AnimationPreviewScene extends Phaser.Scene {
   create() {
@@ -11,6 +11,7 @@ export class AnimationPreviewScene extends Phaser.Scene {
 
   draw() {
     this.children.removeAll(true);
+    const atlas = new URLSearchParams(location.search).get('anims') || 'mug';
     const ratio = window.devicePixelRatio;
     const animations = Object.keys(ANIMATIONS);
     const cellWidth = this.scale.width / DIRECTIONS.length;
@@ -19,13 +20,15 @@ export class AnimationPreviewScene extends Phaser.Scene {
 
     animations.forEach((animation, row) => {
       DIRECTIONS.forEach((direction, column) => {
+        const key = `${atlas}-${animation}-${direction}`;
+        if (!this.anims.exists(key)) return;
         const x = Math.round((column + 0.5) * cellWidth);
         const y = Math.round((row + 0.5) * cellHeight);
         const repeatDelay = ANIMATIONS[animation].loop ? 0 : 700;
         this.add
-          .sprite(x, y - 8 * ratio, 'mug')
+          .sprite(x, y - 8 * ratio, atlas)
           .setScale(zoom)
-          .play({ key: `mug-${animation}-${direction}`, repeat: -1, repeatDelay });
+          .play({ key, repeat: -1, repeatDelay });
         this.add
           .text(x, y + zoom * 20 - 6 * ratio, `${animation} ${direction}`, { fontFamily: 'monospace', fontSize: `${12 * ratio}px` })
           .setOrigin(0.5, 0);
