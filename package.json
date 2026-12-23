@@ -3,14 +3,16 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --bypass-lock",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "atlas": "node scripts/build-atlas.js"
   },
   "dependencies": {
     "phaser": "^4.3.0"
   },
   "devDependencies": {
+    "pngjs": "^7.0.0",
     "vite": "^8.4.5"
   }
 }

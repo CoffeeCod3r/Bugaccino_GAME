@@ -6,6 +6,10 @@ Przeglądarkowa gra survivor 2D. Kubek kawy broni kodu przed bugami, a o tym, co
 
 Potrzebny jest Node.js 22.12 lub nowszy.
 
+Na Windowsie wystarczy dwuklik w `graj.bat`. Plik `index.html` otwarty prosto z dysku nie zadziała, bo przeglądarka blokuje wtedy skrypty gry.
+
+Albo w terminalu:
+
 ```sh
 npm install
 npm run dev

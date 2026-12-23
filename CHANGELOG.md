@@ -1,5 +1,61 @@
 # Changelog
 
+## 0.1.7 (2026-12-24)
+
+- Poprawka: przy długim nicku autora karty ulepszeń nie wychodzą już poza ekran na małych telefonach w poziomie.
+- Tryb deweloperski: licznik klatek na sekundę i test obciążenia ze 150 bugami (`?stress`).
+
+## 0.1.6 (2026-12-24)
+
+- Dźwięki: strzał, trafienie buga, zebranie commita, nowy poziom, utrata życia, wygrana i przegrana.
+- Wyciszenie na ekranie startowym i w menu pauzy, wybór jest zapamiętany.
+- Dźwięk milknie w pauzie i gdy gra jest w tle.
+
+## 0.1.5 (2026-12-24)
+
+- Licznik czasu rundy. Po 5 minutach wygrana („Kod obroniony!”), po stracie żyć przegrana („Kubek się wylał”).
+- Ekran końca z czasem, liczbą pokonanych bugów, rekordem i przyciskiem „Zagraj jeszcze raz”.
+- Rekord zapisuje się w przeglądarce.
+- Ekran „Pomysły widzów”, dostępny z ekranu startowego i ekranu końca.
+- Miejsce na link buycoffee.to i statystyki GoatCounter w `src/data/links.js` (na razie puste, więc wyłączone).
+
+## 0.1.4 (2026-12-24)
+
+- Bliższy widok na wszystkich urządzeniach, kubek na telefonie jest większy o ok. 1/3 do 1/2.
+- Gra rysuje się w pełnej rozdzielczości ekranu, więc grafika jest ostra także na telefonach.
+- `graj.bat` uruchamia grę na Windowsie dwuklikiem.
+
+## 0.1.3 (2026-12-23)
+
+- Kubek ma grafikę i animacje w 4 kierunkach: stanie, chodzenie, trafienie i śmierć.
+- Efekty: squash and stretch przy ruchu, białe mignięcie i potrząśnięcie kamery przy trafieniu, cząsteczki przy śmierci buga.
+- Po stracie ostatniego życia najpierw widać animację śmierci, potem zaczyna się nowa runda.
+- Tarcza Latte to teraz biały okrąg wokół kubka.
+- `npm run atlas` składa klatki z `art-src` w atlasy dla gry.
+
+## 0.1.2 (2026-12-23)
+
+- Bug zostawia commit (XP), który leci do kubka, gdy ten jest blisko. Pasek na górze pokazuje postęp do kolejnego poziomu.
+- Po awansie gra się zatrzymuje i pokazuje karty ulepszeń z poziomem i autorem pomysłu.
+- Trzy ulepszenia: Espresso (szybsze strzały), Latte (tarcza z pianki), Cukier (+1 pocisk).
+- Gdy wszystkie ulepszenia są na maksimum, awans oddaje 1 życie.
+- Bugi są coraz wytrzymalsze: co 150 s nowe mają o 1 punkt życia więcej.
+
+## 0.1.1 (2026-12-23)
+
+- Pierwszy bug: pojawia się za krawędzią ekranu i idzie do kubka, z czasem coraz częściej.
+- Kubek sam strzela ziarnami kawy w najbliższego widocznego buga.
+- Kubek ma 3 życia, po trafieniu miga i przez 1 s jest nietykalny. Po stracie wszystkich runda zaczyna się od nowa.
+- Bugi i ziarna są używane ponownie (pule obiektów).
+
+## 0.1 (2026-12-23)
+
+- Ekran startowy z logo i napisem „Dotknij, aby zagrać”.
+- Kubek (na razie kwadrat) porusza się po nieskończonej planszy, kamera idzie za nim.
+- Sterowanie: joystick w miejscu dotknięcia na ekranach dotykowych, WASD lub strzałki na komputerze.
+- Pauza: przycisk, Esc oraz automatycznie, gdy karta lub aplikacja traci fokus.
+- Widok dopasowany do rozmiaru ekranu, z całkowitym powiększeniem grafiki.
+
 ## 0.0.3 (2026-12-23)
 
 - Workflow publikacji podzielony na dwa zadania: budowanie i publikację.

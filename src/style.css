@@ -1,0 +1,385 @@
+:root {
+  --background: #1b1210;
+  --cream: #f5e6d3;
+  --coffee: #d9a066;
+
+  /* Odstęp od krawędzi: co najmniej 12px, więcej przy notchu i pasku przeglądarki. */
+  --top: max(12px, env(safe-area-inset-top));
+  --right: max(12px, env(safe-area-inset-right));
+  --bottom: max(12px, env(safe-area-inset-bottom));
+  --left: max(12px, env(safe-area-inset-left));
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  overflow: hidden;
+  background: var(--background);
+  color: var(--cream);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--cream);
+  outline-offset: -3px;
+}
+
+#game {
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* Płótno ma rozmiar w pikselach ekranu (src/ui/fitScreen.js), a tu wypełnia okno. */
+#game canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Ekrany */
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+  padding: var(--top) var(--right) var(--bottom) var(--left);
+}
+
+[data-screen='start'] #start,
+[data-screen='levelup'] #levelup,
+[data-screen='pause'] #pause,
+[data-screen='end'] #end,
+[data-screen='ideas'] #ideas {
+  display: flex;
+}
+
+#start,
+#ideas {
+  background: var(--background);
+}
+
+#levelup,
+#pause,
+#end {
+  background: rgb(27 18 16 / 80%);
+}
+
+.logo {
+  color: var(--coffee);
+  font-size: clamp(40px, 13vmin, 96px);
+  font-weight: 700;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.hint {
+  font-size: 18px;
+}
+
+.small-button {
+  min-height: 44px;
+  padding: 0 12px;
+  background: none;
+  font-size: 14px;
+  text-decoration: underline;
+}
+
+#start-ideas,
+#start-mute {
+  position: absolute;
+  right: var(--right);
+  display: none;
+}
+
+#start-ideas {
+  bottom: var(--bottom);
+}
+
+#start-mute {
+  top: var(--top);
+}
+
+[data-screen='start'] #start-ideas,
+[data-screen='start'] #start-mute {
+  display: block;
+}
+
+#coffee {
+  padding: 8px 12px;
+  font-size: 22px;
+  line-height: 28px;
+  opacity: 0.6;
+  text-decoration: none;
+}
+
+#end {
+  gap: 16px;
+}
+
+#end-title {
+  color: var(--coffee);
+  text-align: center;
+}
+
+#end-stats {
+  display: flex;
+  gap: 32px;
+  margin: 0;
+  text-align: center;
+}
+
+#end-stats dt {
+  font-size: 13px;
+}
+
+#end-stats dd {
+  margin: 4px 0 0;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+#ideas-list {
+  max-width: 480px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  line-height: 1.8;
+  list-style: none;
+}
+
+#ideas-empty {
+  max-width: 360px;
+  margin: 0;
+  line-height: 1.6;
+  text-align: center;
+}
+
+#ideas-empty a {
+  color: var(--coffee);
+}
+
+.main-button {
+  min-height: 48px;
+  padding: 0 24px;
+  background: var(--coffee);
+  color: var(--background);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Karty ulepszeń: jedna pod drugą w pionie, obok siebie w poziomie */
+
+#cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(100%, 340px);
+}
+
+.card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 14px 12px;
+  border: 2px solid var(--coffee);
+  background: #2a1d19;
+  text-align: center;
+  overflow-wrap: anywhere; /* długie nicki autorów */
+}
+
+.card:hover {
+  background: #3a2a24;
+}
+
+.card-name {
+  color: var(--coffee);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.card-description {
+  font-size: 15px;
+}
+
+.card-level {
+  font-size: 13px;
+}
+
+.card-author {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+@media (orientation: landscape) {
+  #cards {
+    flex-direction: row;
+    width: min(100%, 720px);
+  }
+
+  .card {
+    flex-basis: 0;
+  }
+
+  /* Autor na dole karty, żeby karty były równe mimo różnej długości opisu. */
+  .card-description {
+    flex: 1;
+  }
+}
+
+/* Interfejs w trakcie gry */
+
+#hud {
+  display: none;
+}
+
+[data-screen='game'] #hud {
+  display: block;
+}
+
+#lives {
+  position: absolute;
+  top: var(--top);
+  left: var(--left);
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  height: 48px;
+  font-size: 24px;
+  pointer-events: none;
+}
+
+#lives .lost {
+  filter: grayscale(1);
+  opacity: 0.3;
+}
+
+/* Pasek XP między życiami a przyciskiem pauzy */
+#xp {
+  position: absolute;
+  top: calc(var(--top) + 14px);
+  right: calc(var(--right) + 60px);
+  left: calc(var(--left) + 120px);
+  height: 20px;
+  background: rgb(27 18 16 / 60%);
+  pointer-events: none;
+}
+
+#xp-fill {
+  height: 100%;
+  background: #3f7a1f;
+}
+
+#xp-label {
+  position: absolute;
+  inset: 0;
+  font-size: 12px;
+  line-height: 20px;
+  text-align: center;
+}
+
+#time {
+  position: absolute;
+  top: calc(var(--top) + 40px);
+  right: 0;
+  left: 0;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  pointer-events: none;
+}
+
+#pause-button {
+  position: absolute;
+  top: var(--top);
+  right: var(--right);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  background: rgb(27 18 16 / 60%);
+}
+
+#pause-button::before,
+#pause-button::after {
+  width: 6px;
+  height: 20px;
+  background: var(--cream);
+  content: '';
+}
+
+#version {
+  position: absolute;
+  bottom: var(--bottom);
+  left: var(--left);
+  font-size: 12px;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* Licznik FPS, tylko w trybie deweloperskim (src/ui/devTools.js) */
+#fps {
+  position: absolute;
+  bottom: calc(var(--bottom) + 18px);
+  left: var(--left);
+  font-size: 12px;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* Joystick: pojawia się w miejscu dotknięcia (src/ui/Joystick.js) */
+
+#joystick {
+  position: absolute;
+  width: 112px;
+  height: 112px;
+  margin: -56px 0 0 -56px;
+  border: 2px solid var(--cream);
+  border-radius: 50%;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+#joystick-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  border-radius: 50%;
+  background: var(--cream);
+}

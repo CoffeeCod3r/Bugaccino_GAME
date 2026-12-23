@@ -19,10 +19,16 @@ Gra nazywa się **Bugaccino**. To przeglądarkowy survivor 2D z widokiem z góry
 - `src/main.js`: konfiguracja Phasera
 - `src/scenes`: sceny
 - `src/entities`: obiekty gry (kubek, bugi, pociski)
+- `src/ui`: ekrany i joystick (interfejs jest w HTML i CSS nad płótnem gry: `index.html`, `src/style.css`)
+- `src/audio.js`: dźwięki generowane w kodzie, ich lista jest w `src/data/sounds.js`
+- `src/bestScore.js`: rekord w localStorage
 - `src/data`: dane gry, liczby rozgrywki i wersja
-- `public/assets`: grafiki
+- `art-src/<nazwa>`: oryginalne grafiki (nie zmieniamy ich), w `sorted/` pojedyncze klatki
+- `public/assets`: atlasy zbudowane z `art-src`, nie edytujemy ich ręcznie
+- `scripts`: narzędzia uruchamiane przez npm
 
 ## Komendy
 
 - `npm run dev`: gra lokalnie, adres http://localhost:5173/Bugaccino_GAME/
+- `npm run atlas`: atlasy z folderów w `art-src` (`npm run atlas -- mug` buduje jeden)
 - `npm run build`: wersja do publikacji w `dist`

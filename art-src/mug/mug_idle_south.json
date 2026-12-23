@@ -1,0 +1,110 @@
+{
+  "frames": {
+    "mug_idle_south_0": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 40
+      }
+    },
+    "mug_idle_south_1": {
+      "frame": {
+        "x": 40,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 40
+      }
+    },
+    "mug_idle_south_2": {
+      "frame": {
+        "x": 80,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 40
+      }
+    },
+    "mug_idle_south_3": {
+      "frame": {
+        "x": 120,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 40
+      }
+    }
+  },
+  "animations": {
+    "mug_idle_south": [
+      "mug_idle_south_0",
+      "mug_idle_south_1",
+      "mug_idle_south_2",
+      "mug_idle_south_3"
+    ]
+  },
+  "animationsMeta": {
+    "mug_idle_south": {
+      "loop": true,
+      "frameCount": 4
+    }
+  },
+  "meta": {
+    "app": "PixelLab export, packed by Ekspresso",
+    "image": "mug_idle_south.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 160,
+      "h": 40
+    },
+    "scale": "1",
+    "frameWidth": 40,
+    "frameHeight": 40
+  }
+}

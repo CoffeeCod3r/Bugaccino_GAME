@@ -1,0 +1,31 @@
+Bugaccino - mug sprites (PixelLab export)
+
+animacja | kierunek | plik | liczba klatek | rozmiar klatki
+--- | --- | --- | --- | ---
+idle | south | mug_idle_south.png | 4 | 40x40
+idle | north | mug_idle_north.png | 4 | 40x40
+idle | east | mug_idle_east.png | 5 | 40x40
+idle | west | mug_idle_west.png | 5 | 40x40
+walk | south | mug_walk_south.png | 6 | 40x40
+walk | north | mug_walk_north.png | 6 | 40x40
+walk | east | mug_walk_east.png | 6 | 40x40
+walk | west | mug_walk_west.png | 6 | 40x40
+hit | south | mug_hit_south.png | 4 | 40x40
+hit | north | mug_hit_north.png | 4 | 40x40
+hit | east | mug_hit_east.png | 4 | 40x40
+hit | west | mug_hit_west.png | 4 | 40x40
+death | south | mug_death_south.png | 6 | 40x40
+death | north | mug_death_north.png | 6 | 40x40
+death | east | mug_death_east.png | 6 | 40x40
+death | west | mug_death_west.png | 6 | 40x40
+rot | south | mug_rot_south.png | 1 | 32x32
+rot | north | mug_rot_north.png | 1 | 32x32
+rot | east | mug_rot_east.png | 1 | 32x32
+rot | west | mug_rot_west.png | 1 | 32x32
+
+Uwagi:
+- Kazdy spritesheet PNG ma odpowiadajacy mu plik JSON o tej samej nazwie (format TexturePacker/Phaser, klatki mug_<animacja>_<kierunek>_<n>).
+- PixelLab nie dal gotowego JSON-a atlasu; dal metadata.json z lista plikow klatek, wiec JSON-y atlasow zostaly wygenerowane z pobranych klatek PNG bez zmiany grafiki.
+- Klatki animacji maja canvas 40x40 px (postac 32x32 z marginesem), rotacje statyczne 32x32 px.
+- Idle: south/north po 4 klatki, east/west po 5 klatek. Walk/death po 6, hit po 4.
+- Loop: idle i walk tak, hit i death nie (animationsMeta w JSON).

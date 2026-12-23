@@ -6,26 +6,65 @@
     <meta name="theme-color" content="#1b1210" />
     <meta name="description" content="Kubek kawy broni kodu przed bugami. Krótkie rundy, coraz więcej chaosu." />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>" />
+    <link rel="stylesheet" href="/src/style.css" />
     <title>Bugaccino</title>
-    <style>
-      html,
-      body {
-        margin: 0;
-        height: 100%;
-        overflow: hidden;
-        background: #1b1210;
-      }
-
-      #game {
-        width: 100%;
-        height: 100vh;
-        height: 100dvh;
-        touch-action: none;
-      }
-    </style>
   </head>
+  <!-- data-screen decyduje, który ekran widać: start, game, levelup, pause, end albo ideas (src/ui/screens.js) -->
   <body>
     <div id="game"></div>
+
+    <div id="joystick" hidden><div id="joystick-knob"></div></div>
+
+    <button id="start" class="screen" type="button">
+      <span class="logo">Bugaccino</span>
+      <span class="hint">Dotknij, aby zagrać</span>
+    </button>
+    <button id="start-mute" class="mute-button small-button" type="button"></button>
+    <button id="start-ideas" class="ideas-open small-button" type="button">Pomysły widzów</button>
+
+    <div id="hud">
+      <div id="lives" role="img"></div>
+      <div id="xp"><div id="xp-fill"></div><span id="xp-label"></span></div>
+      <div id="time"></div>
+      <button id="pause-button" type="button" aria-label="Pauza"></button>
+    </div>
+
+    <div id="levelup" class="screen" role="dialog" aria-label="Wybierz ulepszenie">
+      <span class="title">Nowy poziom!</span>
+      <div id="cards"></div>
+    </div>
+
+    <div id="pause" class="screen" role="dialog" aria-label="Pauza">
+      <span class="title">Pauza</span>
+      <button id="resume" class="main-button" type="button">Graj dalej</button>
+      <button class="mute-button small-button" type="button"></button>
+      <a id="coffee" target="_blank" rel="noopener" aria-label="Postaw mi kawę" title="Postaw mi kawę" hidden>☕</a>
+    </div>
+
+    <div id="end" class="screen" role="dialog" aria-labelledby="end-title">
+      <span id="end-title" class="title"></span>
+      <dl id="end-stats">
+        <div><dt>Czas</dt><dd id="end-time"></dd></div>
+        <div><dt>Pokonane bugi</dt><dd id="end-kills"></dd></div>
+      </dl>
+      <span id="end-best"></span>
+      <button id="restart" class="main-button" type="button">Zagraj jeszcze raz</button>
+      <button class="ideas-open small-button" type="button">Pomysły widzów</button>
+    </div>
+
+    <div id="ideas" class="screen" role="dialog" aria-label="Pomysły widzów">
+      <span class="title">Pomysły widzów</span>
+      <ul id="ideas-list"></ul>
+      <p id="ideas-empty">
+        Jeszcze pusto. Napisz swój pomysł w komentarzu na TikToku
+        <a href="https://www.tiktok.com/@coffeecod3r" target="_blank" rel="noopener">@coffeecod3r</a>,
+        a możesz być tu pierwszy.
+      </p>
+      <button id="ideas-back" class="main-button" type="button">Wróć</button>
+    </div>
+
+    <div id="version"></div>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
