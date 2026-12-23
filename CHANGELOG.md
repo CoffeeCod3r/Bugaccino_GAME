@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.3 (2026-12-23)
+
+- Workflow publikacji podzielony na dwa zadania: budowanie i publikację.
+
 ## 0.0.2 (2026-12-23)
 
 - Adres gry dopasowany do nazwy repo: `/Bugaccino_GAME/`.

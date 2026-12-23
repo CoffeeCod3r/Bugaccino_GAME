@@ -1,6 +1,6 @@
 # Handoff
 
-## Stan: 0.0.2
+## Stan: 0.0.3
 
 Etap 0 gotowy. Działa scena testowa: obracający się kwadrat i numer wersji. Nie ma jeszcze rozgrywki, pliki w `src/data` (poza wersją) są puste.
 
