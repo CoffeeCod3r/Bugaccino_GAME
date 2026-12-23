@@ -242,14 +242,13 @@ export class GameScene extends Phaser.Scene {
 
       const enemy = this.enemies
         .getChildren()
-        .find((enemy) => enemy.active && isTouching(bullet, enemy, (balance.bulletSize + enemy.config.size) / 2));
+        .find((enemy) => enemy.active && isTouching(bullet, enemy, balance.bulletSize / 2 + enemy.hitRadius));
       if (enemy) {
         enemy.hit(balance.bulletDamage);
         playSound('hit');
         if (!enemy.active) {
           this.kills += 1;
-          this.enemyDeaths.get()?.show(enemy);
-          this.sparks.explode(8, enemy.x, enemy.y);
+          this.enemyDeaths.get()?.show(enemy, (x, y) => this.sparks.explode(8, x, y));
           this.dropCommit(enemy.x, enemy.y);
         }
       }
@@ -315,7 +314,7 @@ export class GameScene extends Phaser.Scene {
         enemy.setPosition(x, y);
       }
 
-      if (isTouching(enemy, this.player, enemy.config.size / 2 + balance.playerHitRadius)) {
+      if (isTouching(enemy, this.player, enemy.hitRadius + balance.playerHitRadius)) {
         const livesBefore = this.player.lives;
         if (!this.player.hit()) continue;
 

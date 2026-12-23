@@ -1,8 +1,8 @@
 # Handoff
 
-## Stan: 0.1.8
+## Stan: 0.1.9
 
-Cały etap 1 gotowy (krok 1.7 sprawdzony w emulacji, nie na prawdziwym telefonie). Runda ma wygraną, przegraną, ekran końca i rekord. Grafiki buga (`art-src/bug`) i efektów (`art-src/fx`: ziarno, commit) narysował Claude, nie są z PixelLab.
+Cały etap 1 gotowy (krok 1.7 sprawdzony w emulacji, nie na prawdziwym telefonie). Runda ma wygraną, przegraną, ekran końca i rekord. Wróg to Bug 404 z PixelLab. Efekty (`art-src/fx`: ziarno, commit) i nieużywaną biedronkę (`art-src/bug`) narysował Claude.
 
 **Do uzupełnienia:** link buycoffee.to i kod GoatCounter w `src/data/links.js`. Dopóki pola są puste, ikonka kawy i statystyki są wyłączone.
 
@@ -22,8 +22,11 @@ Etap 3 z `PROMPTY_CLAUDE_CODE.md`: publikacja i zbieranie pomysłów widzów. Pr
 - Nowy bug to wpis w `src/data/enemies.js`. Nowe zachowanie to funkcja w `src/entities/behaviors.js`.
 - Nowe ulepszenie to wpis w `src/data/upgrades.js` i jego działanie w `src/entities/Player.js`, liczone z poziomu w `player.upgrades[id]`. Poziom Latte to aktualna liczba warstw tarczy, więc spada po trafieniu.
 - `stopGame(ekran)` w `GameScene` zatrzymuje grę i pokazuje ekran, `resumeGame()` ją wznawia.
-- Nowa postać z PixelLab: wrzuć pliki do `art-src/<nazwa>/` (spritesheet PNG z JSON o tej samej nazwie albo pojedyncze klatki `<nazwa>_<animacja>_<kierunek>_<nr>.png`), uruchom `npm run atlas -- <nazwa>`. Atlasy bugów wczytują się same z pola `sprite` w `src/data/enemies.js`. Bug potrzebuje `walk` w 4 kierunkach i `death` w `south`. Po podmianie oryginałów usuń `sorted/`, bo skrypt go nie nadpisuje.
-- Podgląd animacji: `npm run dev` i adres z `?anims` (kubek) lub `?anims=bug` (bug) na końcu. W wersji produkcyjnej go nie ma.
+- Nowa postać z PixelLab: wrzuć pliki do `art-src/<nazwa>/` (spritesheet PNG z JSON o tej samej nazwie albo pojedyncze klatki `<nazwa>_<animacja>_<kierunek>_<nr>.png`), uruchom `npm run atlas -- <nazwa>`. Atlasy bugów wczytują się same z pola `sprite` w `src/data/enemies.js`. Bug potrzebuje animacji `walk` i `death`. Gdy brakuje kierunku, gra używa odbicia w poziomie albo innego kierunku (`playFacing()` w `src/entities/facing.js`). Po podmianie oryginałów usuń `sorted/`, bo skrypt go nie nadpisuje.
+- Oryginały Buga 404 są w `art-src/bug404` (bez myślnika), a klatki w `art-src/bug-404/sorted`. Po podmianie oryginałów usuń `sorted/` i uruchom `npm run atlas -- bug-404=bug404`.
+- Zdolności bugów są w `src/entities/abilities.js`, a ich liczby w `balance.js`. `blink` jest gotowy, ale wyłączony, czeka na odcinek z widzami. Włączenie: `abilities: ['blink']` przy bugu w `src/data/enemies.js`.
+- Do nagrań w trybie deweloperskim: klawisz B wypuszcza 20 bugów 404, klawisz F chowa licznik klatek.
+- Podgląd animacji: `npm run dev` i adres z `?anims` (kubek) lub `?anims=bug-404` (bug) na końcu. W wersji produkcyjnej go nie ma.
 - Tempo i pętle animacji są w `src/data/animations.js`.
 - Trafienie kubka liczy się w promieniu 12 px (`playerHitRadius`), czyli mniej więcej tyle, ile widać postaci w klatce 40x40.
 - Bugi, ziarna i commity są w pulach (`this.enemies`, `this.bullets`, `this.commits` w `GameScene`): nie usuwaj ich przez `destroy()`, tylko wyłączaj, i pomijaj nieaktywne (`active`).

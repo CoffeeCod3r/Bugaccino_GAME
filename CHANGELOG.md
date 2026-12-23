@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.9 (2026-12-24)
+
+- Pierwszy prawdziwy wróg: Bug 404, z animacją chodu i śmierci w 4 kierunkach. Zastąpił biedronkę.
+- Po animacji śmierci bug rozpada się na cząsteczki.
+- Trafienia buga liczą się w trochę mniejszym kole niż grafika, a ziarno trafia całą swoją szerokością.
+- Przygotowana, ale wyłączona zdolność `blink` (bug na chwilę prawie znika).
+- Tryb deweloperski: klawisz B wypuszcza 20 bugów 404, klawisz F chowa licznik klatek.
+
 ## 0.1.8 (2026-12-24)
 
 - Grafiki zamiast kwadratów: biedronka-bug z animacją chodu i śmierci, ziarno kawy i commit.

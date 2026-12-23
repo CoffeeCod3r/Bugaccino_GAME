@@ -1,0 +1,14 @@
+Bug 404 — eksport z PixelLab (jak mug)
+Canvas klatki: 32x32 px (opis postaci 16x16)
+
+bug404_walk_south.png/.json — 4 klatki, 32x32
+bug404_walk_east.png/.json — 4 klatki, 32x32
+bug404_walk_north.png/.json — 4 klatki, 32x32
+bug404_walk_west.png/.json — 4 klatki, 32x32
+bug404_death_south.png/.json — 4 klatki, 32x32
+bug404_death_east.png/.json — 4 klatki, 32x32
+bug404_death_north.png/.json — 4 klatki, 32x32
+bug404_death_west.png/.json — 4 klatki, 32x32
+
+Rotacje: bug404_rotation_south/east/north/west.png
+Walk: loop, Death: bez loopa. Kierunki ukośne: brak (postać 4-kierunkowa).

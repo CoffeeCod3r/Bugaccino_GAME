@@ -16,7 +16,7 @@ export const balance = {
   // Ziarna kawy
   shotInterval: 0.6,
   bulletSpeed: 320,
-  bulletSize: 8,
+  bulletSize: 12, // tyle co grafika ziarna
   bulletDamage: 1,
   maxBullets: 60,
 
@@ -41,4 +41,10 @@ export const balance = {
   enemyHpEvery: 150, // co tyle sekund nowe bugi mają o 1 punkt życia więcej
   maxEnemies: 200,
   maxEnemyDeaths: 30, // animacje śmierci naraz
+  enemyHitbox: 0.8, // jaka część grafiki buga liczy się przy trafieniach
+
+  // Zdolność blink: co blinkEvery sekund bug znika prawie całkiem na blinkTime sekund
+  blinkEvery: 4,
+  blinkTime: 1,
+  blinkAlpha: 0.15,
 };
