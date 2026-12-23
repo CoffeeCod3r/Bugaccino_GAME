@@ -24,5 +24,5 @@ Gra nazywa się **Bugaccino**. To przeglądarkowy survivor 2D z widokiem z góry
 
 ## Komendy
 
-- `npm run dev`: gra lokalnie, adres http://localhost:5173/bugaccino/
+- `npm run dev`: gra lokalnie, adres http://localhost:5173/Bugaccino_GAME/
 - `npm run build`: wersja do publikacji w `dist`

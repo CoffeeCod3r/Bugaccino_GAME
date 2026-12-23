@@ -6,21 +6,21 @@
 
 Jak używać: wklejaj prompty po kolei, po jednym naraz. Po każdym kroku testuj grę w przeglądarce i na telefonie. W miejsca w [nawiasach kwadratowych] wpisz swoje dane.
 
-**Nazwa repo:** repo na GitHubie musi nazywać się dokładnie `bugaccino` (małymi literami), bo od tego zależy adres gry i `base` w Vite. Folder na dysku może nazywać się inaczej.
+**Nazwa repo:** repo na GitHubie musi nazywać się dokładnie `Bugaccino_GAME` (z tą samą wielkością liter), bo od tego zależy adres gry i `base` w Vite. Folder na dysku może nazywać się inaczej.
 
 ---
 
 ## Etap 0: start projektu
 
 ```text
-Zakładamy nową grę przeglądarkową o nazwie Bugaccino (repo na GitHubie: bugaccino; pracuj w bieżącym folderze, nie twórz podfolderu).
+Zakładamy nową grę przeglądarkową o nazwie Bugaccino (repo na GitHubie: Bugaccino_GAME; pracuj w bieżącym folderze, nie twórz podfolderu).
 Gatunek: survivor 2D z widokiem z góry. Bohater: kubek kawy, który broni kodu przed bugami.
 Stack: JavaScript (bez TypeScriptu), Phaser 4, Vite. Hosting: GitHub Pages przez GitHub Actions.
 
 Zrób:
 1. Szkielet projektu Vite + Phaser 4 z jedną sceną testową. Tytuł strony: „Bugaccino”.
 2. Strukturę folderów: src/scenes, src/entities, src/data (enemies.js, upgrades.js, bosses.js, skins.js, credits.js, balance.js, version.js), public/assets. Pliki bosses.js i skins.js to na razie puste listy.
-3. Workflow GitHub Actions, który buduje grę i publikuje ją na GitHub Pages przy każdym pushu do main. Ustaw base w vite.config na '/bugaccino/'.
+3. Workflow GitHub Actions, który buduje grę i publikuje ją na GitHub Pages przy każdym pushu do main. Ustaw base w vite.config na '/Bugaccino_GAME/'.
 4. Plik AGENTS.md z zasadami poniżej oraz CLAUDE.md, który zawiera tylko linię @AGENTS.md (żeby zasady były w jednym miejscu):
    - gra nazywa się Bugaccino; zdanie przewodnie: „Kubek kawy broni kodu przed bugami. Krótkie rundy, coraz więcej chaosu, a każdy bug i ulepszenie wymyślili widzowie”,
    - nowe bugi, ulepszenia, bossy i skiny dodajemy jako wpisy w src/data, z polem author (nick widza),

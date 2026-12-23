@@ -11,8 +11,8 @@ npm install
 npm run dev
 ```
 
-Gra działa pod adresem http://localhost:5173/bugaccino/
+Gra działa pod adresem http://localhost:5173/Bugaccino_GAME/
 
 ## Publikacja
 
-Każdy push do `main` buduje grę i publikuje ją na GitHub Pages. Repo musi nazywać się `bugaccino`, a w Settings → Pages trzeba raz wybrać źródło „GitHub Actions”.
+Każdy push do `main` buduje grę i publikuje ją na GitHub Pages. Repo musi nazywać się `Bugaccino_GAME`, a w Settings → Pages trzeba raz wybrać źródło „GitHub Actions”.
