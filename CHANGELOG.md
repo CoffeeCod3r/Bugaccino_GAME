@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.11 (2026-12-25)
+
+- Poprawka: statystyki nie giną, gdy przeglądarka przy otwieraniu gry w tle podaje ekran 0x0.
+
 ## 0.1.10 (2026-12-25)
 
 - Anonimowe statystyki gry w Supabase: wejścia, rundy, ulepszenia, kliknięcia kawy.

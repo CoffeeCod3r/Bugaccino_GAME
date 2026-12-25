@@ -1,6 +1,6 @@
 # Handoff
 
-## Stan: 0.1.10
+## Stan: 0.1.11
 
 Cały etap 1 gotowy (krok 1.7 sprawdzony w emulacji, nie na prawdziwym telefonie). Runda ma wygraną, przegraną, ekran końca i rekord. Wróg to Bug 404 z PixelLab. Efekty (`art-src/fx`: ziarno, commit) i nieużywaną biedronkę (`art-src/bug`) narysował Claude.
 

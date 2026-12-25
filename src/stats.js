@@ -119,8 +119,9 @@ function describeVisit() {
   const isSmall = Math.min(screen.width, screen.height) < 600;
   return {
     device: isTouch ? (isSmall ? 'phone' : 'tablet') : 'desktop',
-    width: Math.round(screen.width),
-    height: Math.round(screen.height),
+    // W tle przeglądarka potrafi podać ekran 0x0, a baza przyjmuje rozmiar od 1.
+    width: Math.round(screen.width || innerWidth) || 1,
+    height: Math.round(screen.height || innerHeight) || 1,
     orientation: innerWidth > innerHeight ? 'landscape' : 'portrait',
     language: (navigator.language || 'unknown').replace(/[^A-Za-z0-9-]/g, '-').slice(0, 20),
     source: findSource(isTikTok),
