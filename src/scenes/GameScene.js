@@ -8,6 +8,7 @@ import { Commit } from '../entities/Commit.js';
 import { Enemy, ENEMY_COLOR } from '../entities/Enemy.js';
 import { EnemyDeath } from '../entities/EnemyDeath.js';
 import { Player } from '../entities/Player.js';
+import { endRun, startRun, trackInRun } from '../stats.js';
 import { Joystick } from '../ui/Joystick.js';
 import { fillEndScreen } from '../ui/endScreen.js';
 import { showLives, showTime, showXp } from '../ui/hud.js';
@@ -64,6 +65,9 @@ export class GameScene extends Phaser.Scene {
       this.listeners.abort();
       this.joystick.reset();
     });
+
+    this.pickedUpgrades = {}; // { espresso: 2, ... }, do statystyk
+    startRun(() => ({ time: Math.floor(this.elapsed), kills: this.kills, level: this.level }));
 
     showScreen('game');
   }
@@ -148,6 +152,7 @@ export class GameScene extends Phaser.Scene {
     if (this.elapsed >= balance.roundTime) {
       this.isOver = true;
       playSound('win');
+      endRun({ result: 'win', killer: null, upgrades: this.pickedUpgrades });
       this.showEnd(true);
       return;
     }
@@ -298,6 +303,8 @@ export class GameScene extends Phaser.Scene {
     this.stopGame('levelup');
     showUpgradeCards(Phaser.Utils.Array.Shuffle(available).slice(0, 3), levels, (id) => {
       this.player.upgrade(id);
+      this.pickedUpgrades[id] = (this.pickedUpgrades[id] ?? 0) + 1;
+      trackInRun('upgrade_picked', { id, level: this.level });
       this.isChoosing = false;
       this.resumeGame();
     });
@@ -321,7 +328,7 @@ export class GameScene extends Phaser.Scene {
         this.cameras.main.shake(150, 0.006);
         showLives(this.player.lives);
         if (this.player.lives <= 0) {
-          this.loseGame();
+          this.loseGame(enemy.config.id);
           return;
         }
         // Trafienie przyjęte przez tarczę Latte brzmi łagodniej niż utrata życia.
@@ -330,8 +337,10 @@ export class GameScene extends Phaser.Scene {
     }
   }
 
-  loseGame() {
+  // killer: id buga, który zabrał ostatnie życie
+  loseGame(killer) {
     this.isOver = true;
+    endRun({ result: 'lose', killer, upgrades: this.pickedUpgrades });
     playSound('lose');
     for (const enemy of this.enemies.getChildren()) enemy.anims.pause();
     this.player.die(() => this.time.delayedCall(400, () => this.showEnd(false)));

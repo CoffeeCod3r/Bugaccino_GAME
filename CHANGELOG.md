@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.10 (2026-12-25)
+
+- Anonimowe statystyki gry w Supabase: wejścia, rundy, ulepszenia, kliknięcia kawy.
+- Informacja o statystykach na ekranie startowym z przyciskiem „Wyłącz statystyki”.
+
 ## 0.1.9 (2026-12-24)
 
 - Pierwszy prawdziwy wróg: Bug 404, z animacją chodu i śmierci w 4 kierunkach. Zastąpił biedronkę.

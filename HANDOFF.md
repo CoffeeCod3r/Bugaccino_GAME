@@ -1,12 +1,16 @@
 # Handoff
 
-## Stan: 0.1.9
+## Stan: 0.1.10
 
 Cały etap 1 gotowy (krok 1.7 sprawdzony w emulacji, nie na prawdziwym telefonie). Runda ma wygraną, przegraną, ekran końca i rekord. Wróg to Bug 404 z PixelLab. Efekty (`art-src/fx`: ziarno, commit) i nieużywaną biedronkę (`art-src/bug`) narysował Claude.
 
 **Do uzupełnienia:** link buycoffee.to i kod GoatCounter w `src/data/links.js`. Dopóki pola są puste, ikonka kawy i statystyki są wyłączone.
 
+**Statystyki, etap 1 z 2:** baza (`supabase/migrations`) i zbieranie danych (`src/stats.js`) działają w projekcie Supabase „Personal_Dashboard”, wspólnym z prywatnym dashboardem, dlatego wszystko ma przedrostek `bugaccino_` i limity miejsca. Jego tabel nie ruszamy, a każda nowa tabela w tym projekcie musi mieć RLS, bo klucz publiczny jest w kodzie gry. Szczegóły: `supabase/README.md`.
+
 ## Następny krok
+
+Etap 2 statystyk: panel `/admin.html` (logowanie, wykresy z `bugaccino_admin_stats()`, zakładka „Filmy”, eksport CSV, dane testowe, instrukcja konta admina).
 
 Etap 3 z `PROMPTY_CLAUDE_CODE.md`: publikacja i zbieranie pomysłów widzów. Przed pokazaniem gry sprawdzić grę na prawdziwym telefonie, także w przeglądarce TikToka: płynność, dźwięk, notch.
 
@@ -24,6 +28,10 @@ Etap 3 z `PROMPTY_CLAUDE_CODE.md`: publikacja i zbieranie pomysłów widzów. Pr
 - `stopGame(ekran)` w `GameScene` zatrzymuje grę i pokazuje ekran, `resumeGame()` ją wznawia.
 - Nowa postać z PixelLab: wrzuć pliki do `art-src/<nazwa>/` (spritesheet PNG z JSON o tej samej nazwie albo pojedyncze klatki `<nazwa>_<animacja>_<kierunek>_<nr>.png`), uruchom `npm run atlas -- <nazwa>`. Atlasy bugów wczytują się same z pola `sprite` w `src/data/enemies.js`. Bug potrzebuje animacji `walk` i `death`. Gdy brakuje kierunku, gra używa odbicia w poziomie albo innego kierunku (`playFacing()` w `src/entities/facing.js`). Po podmianie oryginałów usuń `sorted/`, bo skrypt go nie nadpisuje.
 - Oryginały Buga 404 są w `art-src/bug404` (bez myślnika), a klatki w `art-src/bug-404/sorted`. Po podmianie oryginałów usuń `sorted/` i uruchom `npm run atlas -- bug-404=bug404`.
+- Statystyki: `track()`, `startRun()`, `endRun()` i `trackInRun()` z `src/stats.js`. Baza sprawdza pola każdego zdarzenia, więc nowe pole trzeba najpierw dodać w `bugaccino.is_valid_event` nową migracją. Odrzucona paczka przepada.
+- `boss_reached` i `boss_defeated` (`{ id, time }`) baza już przyjmuje, ale gra ich nie wysyła, bo nie ma bossa. Dodaj `trackInRun()` razem z bossem.
+- API Supabase odrzuca `UPDATE` i `DELETE` bez `WHERE`, czego lokalny Postgres nie pokaże.
+- Lokalnie statystyki działają tylko z `?stats` w adresie.
 - Zdolności bugów są w `src/entities/abilities.js`, a ich liczby w `balance.js`. `blink` jest gotowy, ale wyłączony, czeka na odcinek z widzami. Włączenie: `abilities: ['blink']` przy bugu w `src/data/enemies.js`.
 - Do nagrań w trybie deweloperskim: klawisz B wypuszcza 20 bugów 404, klawisz F chowa licznik klatek.
 - Podgląd animacji: `npm run dev` i adres z `?anims` (kubek) lub `?anims=bug-404` (bug) na końcu. W wersji produkcyjnej go nie ma.

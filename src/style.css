@@ -132,6 +132,29 @@ button:focus-visible {
   display: block;
 }
 
+/* Nad dolnym rzędem: wersją i przyciskiem „Pomysły widzów” */
+#stats-notice {
+  position: absolute;
+  right: var(--right);
+  bottom: calc(var(--bottom) + 48px);
+  left: var(--left);
+  display: none;
+  font-size: 12px;
+  text-align: center;
+}
+
+[data-screen='start'] #stats-notice:not([hidden]) {
+  display: block;
+}
+
+#stats-text {
+  opacity: 0.7;
+}
+
+#stats-toggle {
+  font-size: 12px;
+}
+
 #coffee {
   padding: 8px 12px;
   font-size: 22px;

@@ -1,10 +1,12 @@
 import { links } from '../data/links.js';
+import { track } from '../stats.js';
 
 export function setupLinks() {
   if (links.coffee) {
     const coffee = document.getElementById('coffee');
     coffee.href = links.coffee;
     coffee.hidden = false;
+    coffee.addEventListener('click', () => track('coffee_click'));
   }
 
   // GoatCounter: bez ciasteczek. W trybie deweloperskim nie liczymy odwiedzin.

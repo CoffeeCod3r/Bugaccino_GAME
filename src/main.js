@@ -7,11 +7,15 @@ import { fitScreen, screenSize } from './ui/fitScreen.js';
 import { setupIdeas } from './ui/ideas.js';
 import { setupLinks } from './ui/links.js';
 import { setupMuteButtons } from './ui/muteButtons.js';
+import { setupStatsNotice } from './ui/statsNotice.js';
+import { setupStats } from './stats.js';
 
 document.getElementById('version').textContent = `Bugaccino v${VERSION}`;
 setupIdeas();
 setupLinks();
 setupMuteButtons();
+setupStats();
+setupStatsNotice();
 
 const game = new Phaser.Game({
   type: Phaser.AUTO,
