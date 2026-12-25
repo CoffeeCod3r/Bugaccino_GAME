@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.12 (2026-12-25)
+
+- Panel admina `/admin.html` z logowaniem: najważniejsze liczby, wykresy, lejek, mapa godzin i ostatnie rundy.
+- Filtry dat i wersji, odświeżanie co minutę, eksport rund do CSV.
+- Zakładka „Filmy”: wyniki odcinków z TikToka na tle liczby graczy.
+- Dane testowe do panelu i skrypt, który je usuwa.
+
 ## 0.1.11 (2026-12-25)
 
 - Poprawka: statystyki nie giną, gdy przeglądarka przy otwieraniu gry w tle podaje ekran 0x0.

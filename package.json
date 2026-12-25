@@ -9,6 +9,8 @@
     "atlas": "node scripts/build-atlas.js"
   },
   "dependencies": {
+    "@fontsource/jersey-10": "^6.0.0",
+    "chart.js": "^4.6.4",
     "phaser": "^4.3.0"
   },
   "devDependencies": {

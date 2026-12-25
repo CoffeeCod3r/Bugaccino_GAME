@@ -6,5 +6,7 @@ export default defineConfig({
   build: {
     // Sam Phaser waży ponad 1 MB, więc domyślne ostrzeżenie (500 kB) nic nie wnosi.
     chunkSizeWarningLimit: 2000,
+    // Dwie strony: gra i panel admina.
+    rolldownOptions: { input: ['index.html', 'admin.html'] },
   },
 });

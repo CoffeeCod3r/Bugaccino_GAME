@@ -6,6 +6,28 @@ Baza jest w projekcie **Personal_Dashboard** (organizacja Joinly), bo darmowy pl
 
 Baza jest już uruchomiona, a adres i klucz publiczny są w `src/data/supabase.js`. Zdarzenia zobaczysz w **Table Editor → bugaccino_events**.
 
+## Konto do panelu
+
+Panel jest pod adresem https://coffeecod3r.github.io/Bugaccino_GAME/admin.html. Załóż osobne konto tylko do niego, wtedy jego hasło nie otwiera dashboardu.
+
+1. Wejdź na [supabase.com](https://supabase.com) i otwórz projekt **Personal_Dashboard**.
+2. **Authentication → Users → Add user → Create new user**. Wpisz e-mail inny niż ten do dashboardu, długie hasło i zaznacz **Auto Confirm User**.
+3. **SQL Editor → New query**. Wklej, podmień adres i kliknij **Run**:
+
+   ```sql
+   insert into bugaccino.admins (user_id)
+   select id from auth.users where email = 'TWOJ-ADRES' returning user_id;
+   ```
+
+   Powinien pokazać się jeden wiersz. Pusty wynik oznacza literówkę w adresie.
+4. Zaloguj się w panelu. Zamknięcie karty wylogowuje.
+
+Odebranie dostępu: `delete from bugaccino.admins where user_id = (select id from auth.users where email = 'TWOJ-ADRES');`
+
+## Dane testowe
+
+`dane-testowe.sql` w SQL Editor dodaje 60 dni wymyślonych graczy i filmy 9001–9005. W panelu wybierz „30 dni”. Dopóki są w bazie, mieszają się z prawdziwymi graczami. `usun-dane-testowe.sql` kasuje tylko je. Nie uruchamiaj `dane-testowe.sql` dwa razy bez sprzątania.
+
 ## Uruchomienie w innym projekcie
 
 Wszystko robisz w wybranym projekcie na [supabase.com](https://supabase.com).

@@ -1,16 +1,16 @@
 # Handoff
 
-## Stan: 0.1.11
+## Stan: 0.1.12
 
 Cały etap 1 gotowy (krok 1.7 sprawdzony w emulacji, nie na prawdziwym telefonie). Runda ma wygraną, przegraną, ekran końca i rekord. Wróg to Bug 404 z PixelLab. Efekty (`art-src/fx`: ziarno, commit) i nieużywaną biedronkę (`art-src/bug`) narysował Claude.
 
 **Do uzupełnienia:** link buycoffee.to i kod GoatCounter w `src/data/links.js`. Dopóki pola są puste, ikonka kawy i statystyki są wyłączone.
 
-**Statystyki, etap 1 z 2:** baza (`supabase/migrations`) i zbieranie danych (`src/stats.js`) działają w projekcie Supabase „Personal_Dashboard”, wspólnym z prywatnym dashboardem, dlatego wszystko ma przedrostek `bugaccino_` i limity miejsca. Jego tabel nie ruszamy, a każda nowa tabela w tym projekcie musi mieć RLS, bo klucz publiczny jest w kodzie gry. Szczegóły: `supabase/README.md`.
+**Statystyki:** baza (`supabase/migrations`) i zbieranie danych (`src/stats.js`) działają w projekcie Supabase „Personal_Dashboard”, wspólnym z prywatnym dashboardem, dlatego wszystko ma przedrostek `bugaccino_` i limity miejsca. Jego tabel nie ruszamy, a każda nowa tabela w tym projekcie musi mieć RLS, bo klucz publiczny jest w kodzie gry. Szczegóły: `supabase/README.md`.
+
+**Panel admina:** `admin.html` i `src/admin`, sprawdzony na lokalnej bazie z danymi testowymi. Konto admina zakłada właściciel (instrukcja w `supabase/README.md`). Dopóki go nie ma na liście adminów, panel odmawia dostępu.
 
 ## Następny krok
-
-Etap 2 statystyk: panel `/admin.html` (logowanie, wykresy z `bugaccino_admin_stats()`, zakładka „Filmy”, eksport CSV, dane testowe, instrukcja konta admina).
 
 Etap 3 z `PROMPTY_CLAUDE_CODE.md`: publikacja i zbieranie pomysłów widzów. Przed pokazaniem gry sprawdzić grę na prawdziwym telefonie, także w przeglądarce TikToka: płynność, dźwięk, notch.
 
@@ -31,6 +31,9 @@ Etap 3 z `PROMPTY_CLAUDE_CODE.md`: publikacja i zbieranie pomysłów widzów. Pr
 - Statystyki: `track()`, `startRun()`, `endRun()` i `trackInRun()` z `src/stats.js`. Baza sprawdza pola każdego zdarzenia, więc nowe pole trzeba najpierw dodać w `bugaccino.is_valid_event` nową migracją. Odrzucona paczka przepada.
 - `boss_reached` i `boss_defeated` (`{ id, time }`) baza już przyjmuje, ale gra ich nie wysyła, bo nie ma bossa. Dodaj `trackInRun()` razem z bossem.
 - API Supabase odrzuca `UPDATE` i `DELETE` bez `WHERE`, czego lokalny Postgres nie pokaże.
+- Panel czyta dane przez `bugaccino_admin_stats`, `bugaccino_admin_videos` i `bugaccino_admin_runs`. Dostępu pilnuje baza (`bugaccino.is_admin()`), nie strona. Dane z bazy wstawiaj tylko przez `textContent` (`element()` w `src/admin/format.js`), bo zdarzenia może wysłać każdy.
+- Chart.js i czcionka są tylko w panelu, gra ich nie pobiera. Nie importuj `src/admin` w kodzie gry.
+- Nazwy bugów i ulepszeń panel bierze z `src/data`, więc nowe pojawią się same.
 - Lokalnie statystyki działają tylko z `?stats` w adresie.
 - Zdolności bugów są w `src/entities/abilities.js`, a ich liczby w `balance.js`. `blink` jest gotowy, ale wyłączony, czeka na odcinek z widzami. Włączenie: `abilities: ['blink']` przy bugu w `src/data/enemies.js`.
 - Do nagrań w trybie deweloperskim: klawisz B wypuszcza 20 bugów 404, klawisz F chowa licznik klatek.

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#1b1210" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>" />
+    <link rel="stylesheet" href="/src/admin/admin.css" />
+    <title>Bugaccino: panel</title>
+  </head>
+  <body>
+    <form id="login" hidden>
+      <h1>Bugaccino</h1>
+      <label>E-mail <input name="email" type="email" autocomplete="username" required /></label>
+      <label>Hasło <input name="password" type="password" autocomplete="current-password" required /></label>
+      <button class="main" type="submit">Zaloguj</button>
+      <p id="login-error" class="error" role="alert"></p>
+    </form>
+
+    <div id="panel" hidden>
+      <header>
+        <h1>Bugaccino</h1>
+        <nav>
+          <button type="button" data-tab="stats" aria-pressed="true">Statystyki</button>
+          <button type="button" data-tab="videos" aria-pressed="false">Filmy</button>
+        </nav>
+        <button id="logout" class="link" type="button">Wyloguj</button>
+      </header>
+
+      <div id="filters">
+        <div class="group" role="group" aria-label="Zakres dat">
+          <button type="button" data-range="1">Dziś</button>
+          <button type="button" data-range="7">7 dni</button>
+          <button type="button" data-range="30">30 dni</button>
+          <button type="button" data-range="custom">Własny</button>
+        </div>
+        <div id="custom-dates" class="group" hidden>
+          <input id="date-from" type="date" aria-label="Od dnia" />
+          <input id="date-to" type="date" aria-label="Do dnia" />
+        </div>
+        <select id="version" aria-label="Wersja gry"><option value="">Wszystkie wersje</option></select>
+        <button id="refresh" type="button">Odśwież</button>
+        <button id="export" type="button">Eksport CSV</button>
+        <span id="status" role="status"></span>
+      </div>
+
+      <main id="tab-stats">
+        <section id="tiles" aria-label="Najważniejsze liczby"></section>
+        <p id="tiles-note" class="note">Strzałka: zmiana względem poprzedniego okresu tej samej długości.</p>
+
+        <section class="grid">
+          <article class="wide"><h2>Gracze i rundy</h2><div class="chart"><canvas id="chart-daily"></canvas></div></article>
+          <article><h2>Urządzenia</h2><div class="chart"><canvas id="chart-devices"></canvas></div></article>
+          <article><h2>Skąd przyszli</h2><div class="chart"><canvas id="chart-sources"></canvas></div></article>
+          <article><h2>Lejek</h2><p class="note">Ile wejść doszło do danego etapu</p><ol id="funnel"></ol></article>
+          <article><h2>Długość rund</h2><p class="note">Bez rund przerwanych zamknięciem strony</p><div class="chart"><canvas id="chart-lengths"></canvas></div></article>
+          <article><h2>Ulepszenia</h2><div class="chart"><canvas id="chart-upgrades"></canvas></div></article>
+          <article><h2>Co zabija graczy</h2><div class="chart"><canvas id="chart-killers"></canvas></div></article>
+          <article><h2>Rundy na wersję</h2><div class="chart"><canvas id="chart-versions"></canvas></div></article>
+          <article class="full">
+            <h2>Kiedy grają</h2>
+            <p id="heatmap-note" class="note" aria-live="polite"></p>
+            <div id="heatmap"></div>
+          </article>
+          <article class="full">
+            <h2>Ostatnie rundy</h2>
+            <div class="table"><table id="runs"></table></div>
+          </article>
+        </section>
+      </main>
+
+      <main id="tab-videos" hidden>
+        <section class="grid">
+          <article class="full">
+            <h2>Gracze a filmy</h2>
+            <p class="note">Pionowa linia to dzień publikacji filmu. Zakres dat i wersję wybierasz u góry.</p>
+            <div class="chart"><canvas id="chart-videos"></canvas></div>
+          </article>
+          <article>
+            <h2 id="video-title">Dodaj film</h2>
+            <form id="video-form">
+              <label>Numer odcinka <input name="number" type="number" min="1" max="9999" required /></label>
+              <label>Data publikacji <input name="published_on" type="date" required /></label>
+              <label>Wyświetlenia <input name="views" type="number" min="0" max="2000000000" value="0" required /></label>
+              <label>Polubienia <input name="likes" type="number" min="0" max="2000000000" value="0" required /></label>
+              <label>Komentarze <input name="comments" type="number" min="0" max="2000000000" value="0" required /></label>
+              <label>Obserwujący <input name="followers" type="number" min="0" max="2000000000" value="0" required /></label>
+              <button class="main" type="submit">Zapisz</button>
+              <button id="video-cancel" type="button" hidden>Anuluj</button>
+              <p id="video-error" class="error" role="alert"></p>
+            </form>
+          </article>
+          <article class="wide">
+            <h2>Filmy</h2>
+            <p class="note">Gracze od dnia publikacji: tego dnia, przez 3 dni i przez 7 dni. Wszystkie wersje gry.</p>
+            <div class="table"><table id="videos"></table></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/src/admin/main.js"></script>
+  </body>
+</html>

@@ -21,6 +21,7 @@ Gra nazywa się **Bugaccino**. To przeglądarkowy survivor 2D z widokiem z góry
 - `src/entities`: obiekty gry (kubek, bugi, pociski)
 - `src/ui`: ekrany i joystick (interfejs jest w HTML i CSS nad płótnem gry: `index.html`, `src/style.css`)
 - `src/audio.js`: dźwięki generowane w kodzie, ich lista jest w `src/data/sounds.js`
+- `admin.html`, `src/admin`: panel admina ze statystykami
 - `src/stats.js`: anonimowe statystyki, baza jest w `supabase/`
 - `src/bestScore.js`: rekord w localStorage
 - `src/data`: dane gry, liczby rozgrywki i wersja
